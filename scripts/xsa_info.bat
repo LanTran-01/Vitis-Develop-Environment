@@ -1,6 +1,6 @@
 @echo off
-rem List the processors and UARTs in the XSA, to help fill config\project.cfg.
+rem Inspect the .xsa file in hw\ (processors, memory map, serial IPs, peripherals, IRQs).
 setlocal
 call "%~dp0common.bat" || exit /b 1
-call xsct "%TCL_DIR%\xsa_info.tcl"
+"%VDE_PYTHON%" "%VDE_PY_DIR%\xsa_info.py" %*
 exit /b %errorlevel%

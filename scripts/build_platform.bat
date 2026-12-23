@@ -1,6 +1,6 @@
 @echo off
-rem Build the platform (BSP domains + FSBL/PMUFW) from the XSA in hw\. Recreates build\workspace; src\ is not touched.
+rem Analyze the .xsa in hw\, generate the ZynqMP Cortex-A53 standalone BSP, and build libxil.a.
 setlocal
 call "%~dp0common.bat" || exit /b 1
-call xsct "%TCL_DIR%\build_platform.tcl"
+"%VDE_PYTHON%" "%VDE_PY_DIR%\bsp_gen.py" %*
 exit /b %errorlevel%
